@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-20T05:49:59+07:00",
+  "updated": "2026-11-29T18:24:02+07:00",
   "bots": {
     "danny": {
       "state": "working",
@@ -15,11 +15,11 @@
     },
     "research": {
       "state": "idle",
-      "task": "Standing by"
+      "task": "Menunggu tugas"
     },
     "data": {
       "state": "idle",
-      "task": "verifikasi selesai"
+      "task": "Siaga"
     },
     "aidigest": {
       "state": "idle",
