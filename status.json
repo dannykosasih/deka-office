@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T23:58:15+07:00",
+  "updated": "2026-12-20T00:53:26+07:00",
   "bots": {
     "danny": {
       "state": "working",
@@ -14,12 +14,12 @@
       "task": "standing by"
     },
     "research": {
-      "state": "idle",
-      "task": "Menunggu tugas"
+      "state": "working",
+      "task": "Review materi simulasi strategi"
     },
     "data": {
       "state": "idle",
-      "task": "nationwide pharmacy directory done"
+      "task": "audited simulation data folder"
     },
     "aidigest": {
       "state": "idle",
