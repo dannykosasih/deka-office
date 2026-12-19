@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T23:38:42+07:00",
+  "updated": "2026-12-19T23:58:15+07:00",
   "bots": {
     "danny": {
       "state": "working",
@@ -18,8 +18,8 @@
       "task": "Menunggu tugas"
     },
     "data": {
-      "state": "working",
-      "task": "nationwide pharmacy directory scraping"
+      "state": "idle",
+      "task": "nationwide pharmacy directory done"
     },
     "aidigest": {
       "state": "idle",
