@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T01:02:07+07:00",
+  "updated": "2026-12-20T01:03:15+07:00",
   "bots": {
     "danny": {
       "state": "working",
@@ -14,8 +14,8 @@
       "task": "standing by"
     },
     "research": {
-      "state": "working",
-      "task": "Riset konsumen dan skenario pasar"
+      "state": "idle",
+      "task": "Riset R2 dan BPOM selesai"
     },
     "data": {
       "state": "working",
