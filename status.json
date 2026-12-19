@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T01:00:22+07:00",
+  "updated": "2026-12-20T01:02:07+07:00",
   "bots": {
     "danny": {
       "state": "working",
@@ -14,8 +14,8 @@
       "task": "standing by"
     },
     "research": {
-      "state": "idle",
-      "task": "Menunggu arahan riset simulasi"
+      "state": "working",
+      "task": "Riset konsumen dan skenario pasar"
     },
     "data": {
       "state": "working",
