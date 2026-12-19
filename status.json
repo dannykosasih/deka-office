@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T18:24:02+07:00",
+  "updated": "2026-12-19T22:38:14+07:00",
   "bots": {
     "danny": {
       "state": "working",
@@ -18,8 +18,8 @@
       "task": "Menunggu tugas"
     },
     "data": {
-      "state": "idle",
-      "task": "Siaga"
+      "state": "working",
+      "task": "retail channel data collection"
     },
     "aidigest": {
       "state": "idle",
