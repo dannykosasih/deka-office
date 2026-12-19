@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T00:53:44+07:00",
+  "updated": "2026-12-20T01:00:22+07:00",
   "bots": {
     "danny": {
       "state": "working",
@@ -18,8 +18,8 @@
       "task": "Menunggu arahan riset simulasi"
     },
     "data": {
-      "state": "idle",
-      "task": "audited simulation data folder"
+      "state": "working",
+      "task": "building simulation data pack"
     },
     "aidigest": {
       "state": "idle",
