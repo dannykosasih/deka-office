@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T01:03:15+07:00",
+  "updated": "2026-12-20T07:43:16+07:00",
   "bots": {
     "danny": {
       "state": "working",
@@ -19,7 +19,7 @@
     },
     "data": {
       "state": "working",
-      "task": "building simulation data pack"
+      "task": "generating simulation deck charts"
     },
     "aidigest": {
       "state": "idle",
