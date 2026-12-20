@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T07:43:16+07:00",
+  "updated": "2026-12-20T07:43:58+07:00",
   "bots": {
     "danny": {
       "state": "working",
@@ -18,8 +18,8 @@
       "task": "Riset R2 dan BPOM selesai"
     },
     "data": {
-      "state": "working",
-      "task": "generating simulation deck charts"
+      "state": "idle",
+      "task": "generated simulation deck charts"
     },
     "aidigest": {
       "state": "idle",
