@@ -66,7 +66,10 @@ export function createBot(info, color, spot, art, deskGlow) {
   // glowing status orb, name tag, speech bubble
   b.orb = new THREE.Mesh(new THREE.SphereGeometry(0.17, 14, 10), new THREE.MeshBasicMaterial({ color: STATE_COLOR.idle })); b.orb.position.y = 2.95; root.add(b.orb);
   b.target = new THREE.Color(STATE_COLOR.idle);
-  const tag = document.createElement("div"); tag.className = "tag"; tag.innerHTML = `<b>${info.name}</b><i>idle</i>`;
+  const tag = document.createElement("div"); tag.className = "tag";
+  const tagName = document.createElement("b"); tagName.textContent = info.name; // textContent: roster names are never parsed as HTML
+  const tagState = document.createElement("i"); tagState.textContent = "idle";
+  tag.append(tagName, tagState);
   const tagObj = new CSS2DObject(tag); tagObj.position.set(0, 3.45, 0); root.add(tagObj); b.tagEl = tag;
   const bub = document.createElement("div"); bub.className = "bubble";
   const bubObj = new CSS2DObject(bub); bubObj.position.set(0, 4.25, 0); bubObj.visible = false; root.add(bubObj); b.bubEl = bub; b.bubObj = bubObj; // CSS2DRenderer owns style.display, so hide via .visible

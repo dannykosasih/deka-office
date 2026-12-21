@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZAFLc/EHXlqo4k8I61foibAn6FfZ4U9bqXE5+5p7d1g=' 'sha256-hkzRjflwL67QuBNHfcX51SOxPQzPEfwGduwXdxJWLPQ=' 'sha256-7KjRrGZm1iH2MbxIOl4CytY0HNpFk5yev+q7PzqKfVM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
 <script>
   // office.dannykosasih.com now shows the same office as dekabot.app/office. Only on that host, so local and GitHub copies still work.
   if (location.hostname === "office.dannykosasih.com") location.replace("https://dekabot.app/office/");
@@ -54,10 +55,11 @@
   #panel .qitem span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
   #panel .qitem button.x { background: #3a2a35; }
 </style>
+<!-- Three.js 0.160.0 is self-hosted (vendor/three, MIT) so no third-party CDN script runs and CSP can stay script-src 'self' + hashes. -->
 <script type="importmap">
 { "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  "three": "./vendor/three/three.module.js",
+  "three/addons/": "./vendor/three/addons/"
 } }
 </script>
 </head>
@@ -66,7 +68,7 @@
 <div id="legend"><span style="--c:#4ade80">Working</span><span style="--c:#fbbf24">Waiting on Danny</span><span style="--c:#64748b">Idle</span></div>
 <div id="crosshair"></div><div id="hint"></div>
 <div id="hud"><button id="btn-walk">Walk mode (F)</button><button id="btn-theme">Gen Z (T)</button><button id="btn-night">Night (N)</button></div>
-<div id="panel"><span class="close" onclick="this.parentNode.style.display='none'">x</span>
+<div id="panel"><span class="close" id="p-close">x</span>
   <div class="team" id="p-team"></div><h2 id="p-name"></h2><div class="role" id="p-role"></div><div class="now" id="p-now"></div>
   <div class="goto"><select id="p-place"></select><button id="p-go">Go there</button><button id="p-pick">Pick spot</button><button id="p-home">Back to desk</button></div>
   <div class="assign"><input id="p-input" maxlength="80" placeholder="Assign a task (generic label)" /><button id="p-add">Add</button></div>
@@ -697,7 +699,10 @@ function makeDesk(id, name, role, zone, x, z) {
   const light = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 12), new THREE.MeshBasicMaterial({ color: STATE_COLOR.idle }));
   light.position.set(0, 2.85, 0); bot.add(light);
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.userData.id = id; clickable.push(o); } });
-  const el = document.createElement("div"); el.className = "tag"; el.innerHTML = `<b>${name}</b><i>...</i>`;
+  const el = document.createElement("div"); el.className = "tag";
+  const elName = document.createElement("b"); elName.textContent = name; // textContent: roster names are never parsed as HTML
+  const elState = document.createElement("i"); elState.textContent = "...";
+  el.append(elName, elState);
   const tag = new CSS2DObject(el); tag.position.set(0, 3.4, 1.3); g.add(tag);
   let portraitObj = null;
   let voxel = null;
@@ -753,6 +758,16 @@ for (const zone of ZONES) {
 
 let selected = null;
 // --- Task queue (browser-local; the page is static so nothing is sent anywhere)
+// Builds `./set-status.sh <bot> working "<label>"` so it is safe to paste into bash, zsh, Git Bash or PowerShell.
+// The queue lives in localStorage, so both values are treated as untrusted.
+// - bot id: must be a plain roster id ([a-z0-9_-]); anything else becomes "unknown-bot", which set-status.sh rejects.
+// - label: control characters/new lines become spaces (a new line would start a second command when pasted);
+//   " \ $ ` are removed because they are special inside double quotes in POSIX shells and/or PowerShell.
+function statusCommand(bot, text) {
+  const id = typeof bot === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(bot) ? bot : "unknown-bot";
+  const label = String(text ?? "").replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g, " ").replace(/["\\$`]/g, "").trim().slice(0, 80);
+  return `./set-status.sh ${id} working "${label}"`;
+}
 const QKEY = "deka-office-tasks";
 let tasks = [];
 try { tasks = JSON.parse(localStorage.getItem(QKEY) || "[]"); } catch (e) { tasks = []; }
@@ -773,7 +788,7 @@ function renderQueue() {
     const run = document.createElement("button"); run.textContent = "Copy cmd";
     run.title = "Copy the set-status.sh command that marks this bot as working on it";
     run.onclick = async () => {
-      const cmd = `./set-status.sh ${t.bot} working "${t.text.replace(/["\\$`]/g, "")}"`;
+      const cmd = statusCommand(t.bot, t.text);
       try { await navigator.clipboard.writeText(cmd); run.textContent = "Copied"; } catch (e) { prompt("Copy this command:", cmd); }
     };
     const x = document.createElement("button"); x.className = "x"; x.textContent = "Done";
@@ -787,6 +802,7 @@ function addTask() {
   tasks.push({ bot: selected, text, ts: Date.now() }); saveTasks(); input.value = "";
   renderQueue(); refreshTag(selected);
 }
+document.getElementById("p-close").onclick = () => { document.getElementById("panel").style.display = "none"; };
 document.getElementById("p-add").onclick = addTask;
 document.getElementById("p-input").addEventListener("keydown", e => { if (e.key === "Enter") addTask(); });
 Object.keys(desks).forEach(refreshTag);
