@@ -17,7 +17,7 @@ Ini halaman web statis biasa (HTML + JavaScript + [Three.js](https://threejs.org
 
 ## Mulai cepat
 
-Yang Anda butuhkan: Git, Python 3.8 atau lebih baru, dan browser modern. Three.js dimuat dari CDN, jadi Anda juga perlu koneksi internet.
+Yang Anda butuhkan: Git, Python 3.8 atau lebih baru, dan browser modern. Three.js sudah disertakan di repositori ini (`vendor/three`), jadi tidak perlu koneksi internet.
 
 ```bash
 git clone https://github.com/dannykosasih/deka-office.git
@@ -181,6 +181,7 @@ set-status.sh            pembantu untuk mengubah status satu bot
 sync-status.sh           opsional: push status.json ke GitHub kira-kira tiap menit
 lang.js                  tombol bahasa ID / EN
 portraits/, voxels/      gambar
+vendor/three/             Three.js 0.160.0 + addon, disimpan di repo (MIT, lihat vendor/three/LICENSE)
 .github/workflows/       deploy GitHub Pages
 ```
 

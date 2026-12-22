@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZAFLc/EHXlqo4k8I61foibAn6FfZ4U9bqXE5+5p7d1g=' 'sha256-hkzRjflwL67QuBNHfcX51SOxPQzPEfwGduwXdxJWLPQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
 <script>
   // office.dannykosasih.com now shows the same office as dekabot.app/office. Only on that host, so local and GitHub copies still work.
   if (location.hostname === "office.dannykosasih.com") location.replace("https://dekabot.app/office/");
@@ -45,10 +46,11 @@
   body.far .tag { font-size: 10px; padding: 2px 5px; }
   .zone { font-weight: 700; letter-spacing: 0.14em; pointer-events: none; opacity: 0.9; }
 </style>
+<!-- Three.js 0.160.0 is self-hosted (vendor/three, MIT) so no third-party CDN script runs and CSP can stay script-src 'self' + hashes. -->
 <script type="importmap">
 { "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  "three": "./vendor/three/three.module.js",
+  "three/addons/": "./vendor/three/addons/"
 } }
 </script>
 </head>

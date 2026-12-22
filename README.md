@@ -17,7 +17,7 @@ It is a plain static web page (HTML + JavaScript + [Three.js](https://threejs.or
 
 ## Quick start
 
-You need: Git, Python 3.8 or newer, and a modern browser. Three.js is loaded from a CDN, so you also need an internet connection.
+You need: Git, Python 3.8 or newer, and a modern browser. Three.js is included in this repository (`vendor/three`), so no internet connection is needed.
 
 ```bash
 git clone https://github.com/dannykosasih/deka-office.git
@@ -181,6 +181,7 @@ set-status.sh            helper to change one bot's status
 sync-status.sh           optional: push status.json to GitHub about every minute
 lang.js                  the ID / EN language switch
 portraits/, voxels/      artwork
+vendor/three/             Three.js 0.160.0 + addons, self-hosted (MIT, see vendor/three/LICENSE)
 .github/workflows/       GitHub Pages deployment
 ```
 
